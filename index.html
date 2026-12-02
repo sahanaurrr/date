@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>A question for you</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      background-color: #ffe4ec;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 60px 15px;
+    }
+
+    h1 {
+      color: #d6336c;
+    }
+
+    button {
+      padding: 15px 25px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+      font-size: 20px;
+      max-width: 90%;
+    }
+
+    #yes {
+      background-color: #ff69b4;
+      color: white;
+      transition: 0.3s;
+    }
+
+    #no {
+      background-color: white;
+      color: black;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="question">Hey, will you go out with me?</h1>
+
+  <div style="font-size: 100px;">🧸</div>
+
+  <button id="yes" onclick="sayYes()">Yes 💗</button>
+  <button id="no" onclick="growYes()">No</button>
+
+  <p id="message"></p>
+  <button id="decline" onclick="sayNo()">No, thanks</button>
+
+  <script>
+    let size = 20;
+    let clicks = 0;
+
+    const messages = [
+      "Are you sure? 🥺",
+      "Pretty please?",
+      "The yes button is getting bigger!",
+      "Your call!"
+    ];
+
+    function growYes() {
+      size = Math.min(size + 15, 80);
+
+      document.getElementById("yes")
+        .style.fontSize = size + "px";
+
+      document.getElementById("message")
+        .innerText = messages[
+          Math.min(clicks, messages.length - 1)
+        ];
+
+      clicks++;
+    }
+
+    function finish(message) {
+      document.getElementById("question")
+        .innerText = message;
+
+      document.getElementById("yes").style.display = "none";
+      document.getElementById("no").style.display = "none";
+      document.getElementById("decline").style.display = "none";
+      document.getElementById("message").innerText = "";
+    }
+
+    function sayYes() {
+      finish("YAYYY!! 💗 It's a date!");
+    }
+
+    function sayNo() {
+      finish("No worries! ♡");
+    }
+  </script>
+
+</body>
+</html>
